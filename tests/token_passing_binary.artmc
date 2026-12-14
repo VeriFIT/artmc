@@ -1,0 +1,30 @@
+# token_passing of experiments/simple_artmc_exprm.ml (binary trees): the token
+# moves from a node to its parent; bad trees have no token or more than one.
+sigma n:0 t:0 nn:2 tt:2
+init
+States p0:0 p1:0
+Final States p1
+Transitions
+n->p0 t->p1 nn(p0,p0)->p0 nn(p1,p0)->p1 nn(p0,p1)->p1
+end
+transducer
+states q0 q1 q2
+final q0 q2
+n -> n : q0
+t -> n : q1
+tt(q0,q0) -> nn : q1
+nn(q1,q0) -> tt : q2
+nn(q0,q1) -> tt : q2
+nn(q0,q0) -> nn : q0
+nn(q2,q0) -> nn : q2
+nn(q0,q2) -> nn : q2
+end
+bad
+States p0 p1 p2
+Final States p2
+Transitions
+n->p0 t->p1 nn(p0,p0)->p0 tt(p0,p0)->p1 nn(p1,p0)->p1 nn(p0,p1)->p1 tt(p1,p0)->p2
+tt(p0,p1)->p2 nn(p1,p1)->p2 tt(p1,p1)->p2 nn(p2,p0)->p2 nn(p0,p2)->p2 tt(p2,p0)->p2
+tt(p0,p2)->p2 nn(p2,p1)->p2 nn(p1,p2)->p2 tt(p2,p1)->p2 tt(p1,p2)->p2 nn(p2,p2)->p2
+tt(p2,p2)->p2
+end
