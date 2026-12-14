@@ -5,3 +5,5 @@
 *.cmxs
 runbin
 runbyte
+artmc-run
+.ocamlinit

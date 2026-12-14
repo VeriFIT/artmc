@@ -25,11 +25,12 @@ TAML_DIR=Timbuk_Distrib#
 HEUR_DIR=heuristics#
 ARTMC_DIR=artmc#
 EXPR_DIR=experiments#
+DRIVER_DIR=driver#
 
 TAML_BYTE_LIB=taml.cma#timbuk sources byte code
 TAML_BIN_LIB=taml.cmxa#timbuk sources binary
 
-INCLUDES=-I $(TAML_DIR) -I $(HEUR_DIR) -I $(ARTMC_DIR) -I $(EXPR_DIR)#
+INCLUDES=-I $(TAML_DIR) -I $(HEUR_DIR) -I $(ARTMC_DIR) -I $(EXPR_DIR) -I $(DRIVER_DIR)#
 
 HEUR_SRCS= \
 	interim.ml \
@@ -163,6 +164,19 @@ $(LIB_BYTE): $(P_TAML_BYTE_LIB) $(P_HEUR_BYTE) $(P_ARTMC_BYTE)
 	$(INCLUDES) \
 	unix.cma str.cma  $(P_TAML_BYTE_LIB) $(P_HEUR_BYTE) $(P_ARTMC_BYTE)
 
+# File-driven tools (see README.md): make tools
+TOOLS=artmc-run
+
+tools:
+	make tamlbin
+	make $(TOOLS)
+
+$(DRIVER_DIR)/artmc_run.cmx: $(DRIVER_DIR)/stdout_guard.cmx $(P_HEUR_BIN) $(P_ARTMC_BIN)
+
+# stdout_guard.cmx comes first: it must run before the module initialisers of ARTMC.
+artmc-run: $(DRIVER_DIR)/stdout_guard.cmx $(P_TAML_BIN_LIB) $(P_HEUR_BIN) $(P_ARTMC_BIN) $(DRIVER_DIR)/artmc_run.cmx
+	$(OCAMLOPT) -o $@ $(INCLUDES) unix.cmxa str.cmxa $^
+
 # Clean up
 RM=\
 	rm -f comm;\
@@ -179,11 +193,13 @@ cleanall:
 	rm -f $(EXEC_BIN)
 	rm -f $(EXEC_BYTE)
 	rm -f $(LIB_BYTE)
+	rm -f $(TOOLS)
 
 clean:
 	cd $(HEUR_DIR);$(RM)
 	cd $(ARTMC_DIR);$(RM)
 	cd $(EXPR_DIR);$(RM)
+	cd $(DRIVER_DIR);$(RM)
 
 # Dependencies
 depend:
