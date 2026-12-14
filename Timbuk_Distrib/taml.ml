@@ -71,7 +71,7 @@ module Completion = Completion(Variable)(Symbol)(Alphabet)(Variable_set)(Term)(R
 
 (* configuration of the garbage collector for lowest memory usage *)
 
-let new_gc_control= {Gc.minor_heap_size=32768; Gc.major_heap_increment=63488;
+let new_gc_control= {(Gc.get ()) with Gc.minor_heap_size=32768; Gc.major_heap_increment=63488;
  Gc.space_overhead=42; Gc.verbose=0; Gc.max_overhead=10;
  Gc.stack_limit=262144; Gc.allocation_policy=0};;
 Gc.set new_gc_control;;
