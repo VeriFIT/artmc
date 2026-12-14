@@ -165,16 +165,25 @@ $(LIB_BYTE): $(P_TAML_BYTE_LIB) $(P_HEUR_BYTE) $(P_ARTMC_BYTE)
 	unix.cma str.cma  $(P_TAML_BYTE_LIB) $(P_HEUR_BYTE) $(P_ARTMC_BYTE)
 
 # File-driven tools (see README.md): make tools
-TOOLS=artmc-run
+DUMP_PROGRAM_SRCS= \
+	dfs.ml \
+	rb_insert_rebalance.ml \
+	rb_delete_rebalance.ml
+P_DUMP_PROGRAM_BIN = $(patsubst %.ml, $(EXPR_DIR)/%.cmx, $(DUMP_PROGRAM_SRCS))
+TOOLS=artmc-run artmc-dump-program
 
 tools:
 	make tamlbin
 	make $(TOOLS)
 
 $(DRIVER_DIR)/artmc_run.cmx: $(DRIVER_DIR)/stdout_guard.cmx $(P_HEUR_BIN) $(P_ARTMC_BIN)
+$(DRIVER_DIR)/artmc_dump_program.cmx: $(DRIVER_DIR)/stdout_guard.cmx $(P_HEUR_BIN) $(P_ARTMC_BIN) $(P_DUMP_PROGRAM_BIN)
 
 # stdout_guard.cmx comes first: it must run before the module initialisers of ARTMC.
 artmc-run: $(DRIVER_DIR)/stdout_guard.cmx $(P_TAML_BIN_LIB) $(P_HEUR_BIN) $(P_ARTMC_BIN) $(DRIVER_DIR)/artmc_run.cmx
+	$(OCAMLOPT) -o $@ $(INCLUDES) unix.cmxa str.cmxa $^
+
+artmc-dump-program: $(DRIVER_DIR)/stdout_guard.cmx $(P_TAML_BIN_LIB) $(P_HEUR_BIN) $(P_ARTMC_BIN) $(P_DUMP_PROGRAM_BIN) $(DRIVER_DIR)/artmc_dump_program.cmx
 	$(OCAMLOPT) -o $@ $(INCLUDES) unix.cmxa str.cmxa $^
 
 # Clean up
