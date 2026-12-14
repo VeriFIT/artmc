@@ -1,0 +1,160 @@
+heuristics/interim.cmo: Timbuk_Distrib/taml.cmo Timbuk_Distrib/common.cmo 
+heuristics/interim.cmx: Timbuk_Distrib/taml.cmx Timbuk_Distrib/common.cmx 
+heuristics/trlist.cmo: 
+heuristics/trlist.cmx: 
+heuristics/gen.cmo: heuristics/trlist.cmo heuristics/fixpointAntichain.cmo 
+heuristics/gen.cmx: heuristics/trlist.cmx heuristics/fixpointAntichain.cmx 
+heuristics/fixpointAntichain.cmo: Timbuk_Distrib/taml.cmo \
+    heuristics/interim.cmo 
+heuristics/fixpointAntichain.cmx: Timbuk_Distrib/taml.cmx \
+    heuristics/interim.cmx 
+heuristics/incl.cmo: Timbuk_Distrib/taml.cmo heuristics/fixpointAntichain.cmo 
+heuristics/incl.cmx: Timbuk_Distrib/taml.cmx heuristics/fixpointAntichain.cmx 
+heuristics/algorithms.cmo: Timbuk_Distrib/taml.cmo heuristics/interim.cmo \
+    heuristics/incl.cmo heuristics/fixpointAntichain.cmo \
+    Timbuk_Distrib/alphabet.cmi 
+heuristics/algorithms.cmx: Timbuk_Distrib/taml.cmx heuristics/interim.cmx \
+    heuristics/incl.cmx heuristics/fixpointAntichain.cmx \
+    Timbuk_Distrib/alphabet.cmx 
+heuristics/bisimin.cmo: Timbuk_Distrib/term.cmi Timbuk_Distrib/taml.cmo \
+    Timbuk_Distrib/symbol.cmi Timbuk_Distrib/state_set.cmi \
+    Timbuk_Distrib/rewrite.cmi Timbuk_Distrib/automaton.cmi \
+    Timbuk_Distrib/alphabet.cmi 
+heuristics/bisimin.cmx: Timbuk_Distrib/term.cmx Timbuk_Distrib/taml.cmx \
+    Timbuk_Distrib/symbol.cmx Timbuk_Distrib/state_set.cmx \
+    Timbuk_Distrib/rewrite.cmx Timbuk_Distrib/automaton.cmx \
+    Timbuk_Distrib/alphabet.cmx 
+heuristics/merge.cmo: heuristics/interim.cmo 
+heuristics/merge.cmx: heuristics/interim.cmx 
+heuristics/hHK.cmo: 
+heuristics/hHK.cmx: 
+heuristics/treeSimLTS.cmo: heuristics/relation.cmo heuristics/interim.cmo \
+    heuristics/hHK.cmo 
+heuristics/treeSimLTS.cmx: heuristics/relation.cmx heuristics/interim.cmx \
+    heuristics/hHK.cmx 
+heuristics/heuristics.cmo: heuristics/incl.cmo heuristics/bisimin.cmo \
+    heuristics/algorithms.cmo 
+heuristics/heuristics.cmx: heuristics/incl.cmx heuristics/bisimin.cmx \
+    heuristics/algorithms.cmx 
+heuristics/mess.cmo: Timbuk_Distrib/taml.cmo Timbuk_Distrib/state_set.cmi \
+    Timbuk_Distrib/specification.cmi Timbuk_Distrib/rewrite.cmi \
+    heuristics/interim.cmo heuristics/heuristics.cmo \
+    Timbuk_Distrib/automaton.cmi 
+heuristics/mess.cmx: Timbuk_Distrib/taml.cmx Timbuk_Distrib/state_set.cmx \
+    Timbuk_Distrib/specification.cmx Timbuk_Distrib/rewrite.cmx \
+    heuristics/interim.cmx heuristics/heuristics.cmx \
+    Timbuk_Distrib/automaton.cmx 
+heuristics/relation.cmo: 
+heuristics/relation.cmx: 
+heuristics/simplesim.cmo: heuristics/interim.cmo 
+heuristics/simplesim.cmx: heuristics/interim.cmx 
+heuristics/simin.cmo: heuristics/treeSimLTS.cmo heuristics/simplesim.cmo \
+    heuristics/relation.cmo heuristics/mess.cmo heuristics/merge.cmo \
+    heuristics/interim.cmo 
+heuristics/simin.cmx: heuristics/treeSimLTS.cmx heuristics/simplesim.cmx \
+    heuristics/relation.cmx heuristics/mess.cmx heuristics/merge.cmx \
+    heuristics/interim.cmx 
+artmc/minimize_abstr_fin_length.cmo: Timbuk_Distrib/term.cmi \
+    Timbuk_Distrib/taml.cmo Timbuk_Distrib/symbol.cmi \
+    Timbuk_Distrib/state_set.cmi Timbuk_Distrib/rewrite.cmi \
+    Timbuk_Distrib/common.cmo Timbuk_Distrib/automaton.cmi \
+    Timbuk_Distrib/alphabet.cmi 
+artmc/minimize_abstr_fin_length.cmx: Timbuk_Distrib/term.cmx \
+    Timbuk_Distrib/taml.cmx Timbuk_Distrib/symbol.cmx \
+    Timbuk_Distrib/state_set.cmx Timbuk_Distrib/rewrite.cmx \
+    Timbuk_Distrib/common.cmx Timbuk_Distrib/automaton.cmx \
+    Timbuk_Distrib/alphabet.cmx 
+artmc/automata_equal.cmo: Timbuk_Distrib/taml.cmo Timbuk_Distrib/symbol.cmi \
+    Timbuk_Distrib/state_set.cmi Timbuk_Distrib/rewrite.cmi \
+    artmc/minimize_abstr_fin_length.cmo Timbuk_Distrib/common.cmo \
+    Timbuk_Distrib/automaton.cmi 
+artmc/automata_equal.cmx: Timbuk_Distrib/taml.cmx Timbuk_Distrib/symbol.cmx \
+    Timbuk_Distrib/state_set.cmx Timbuk_Distrib/rewrite.cmx \
+    artmc/minimize_abstr_fin_length.cmx Timbuk_Distrib/common.cmx \
+    Timbuk_Distrib/automaton.cmx 
+artmc/rotation.cmo: Timbuk_Distrib/taml.cmo Timbuk_Distrib/symbol.cmi \
+    Timbuk_Distrib/state_set.cmi Timbuk_Distrib/rewrite.cmi \
+    Timbuk_Distrib/common.cmo Timbuk_Distrib/automaton.cmi \
+    Timbuk_Distrib/alphabet.cmi 
+artmc/rotation.cmx: Timbuk_Distrib/taml.cmx Timbuk_Distrib/symbol.cmx \
+    Timbuk_Distrib/state_set.cmx Timbuk_Distrib/rewrite.cmx \
+    Timbuk_Distrib/common.cmx Timbuk_Distrib/automaton.cmx \
+    Timbuk_Distrib/alphabet.cmx 
+artmc/create_transducers.cmo: Timbuk_Distrib/taml.cmo 
+artmc/create_transducers.cmx: Timbuk_Distrib/taml.cmx 
+artmc/transducer_st_pres.cmo: Timbuk_Distrib/taml.cmo \
+    Timbuk_Distrib/symbol.cmi Timbuk_Distrib/state_set.cmi \
+    Timbuk_Distrib/rewrite.cmi heuristics/mess.cmo heuristics/interim.cmo \
+    Timbuk_Distrib/common.cmo Timbuk_Distrib/automaton.cmi \
+    Timbuk_Distrib/alphabet.cmi 
+artmc/transducer_st_pres.cmx: Timbuk_Distrib/taml.cmx \
+    Timbuk_Distrib/symbol.cmx Timbuk_Distrib/state_set.cmx \
+    Timbuk_Distrib/rewrite.cmx heuristics/mess.cmx heuristics/interim.cmx \
+    Timbuk_Distrib/common.cmx Timbuk_Distrib/automaton.cmx \
+    Timbuk_Distrib/alphabet.cmx 
+artmc/input.cmo: artmc/transducer_st_pres.cmo Timbuk_Distrib/taml.cmo \
+    Timbuk_Distrib/symbol.cmi artmc/create_transducers.cmo 
+artmc/input.cmx: artmc/transducer_st_pres.cmx Timbuk_Distrib/taml.cmx \
+    Timbuk_Distrib/symbol.cmx artmc/create_transducers.cmx 
+artmc/colapsing_v3.cmo: Timbuk_Distrib/term.cmi Timbuk_Distrib/taml.cmo \
+    Timbuk_Distrib/symbol.cmi Timbuk_Distrib/state_set.cmi \
+    Timbuk_Distrib/rewrite.cmi heuristics/interim.cmo \
+    Timbuk_Distrib/common.cmo Timbuk_Distrib/automaton.cmi \
+    Timbuk_Distrib/alphabet.cmi 
+artmc/colapsing_v3.cmx: Timbuk_Distrib/term.cmx Timbuk_Distrib/taml.cmx \
+    Timbuk_Distrib/symbol.cmx Timbuk_Distrib/state_set.cmx \
+    Timbuk_Distrib/rewrite.cmx heuristics/interim.cmx \
+    Timbuk_Distrib/common.cmx Timbuk_Distrib/automaton.cmx \
+    Timbuk_Distrib/alphabet.cmx 
+artmc/main_loop_utility.cmo: artmc/transducer_st_pres.cmo \
+    Timbuk_Distrib/taml.cmo artmc/rotation.cmo \
+    artmc/minimize_abstr_fin_length.cmo heuristics/mess.cmo \
+    heuristics/interim.cmo heuristics/heuristics.cmo artmc/colapsing_v3.cmo \
+    artmc/automata_equal.cmo 
+artmc/main_loop_utility.cmx: artmc/transducer_st_pres.cmx \
+    Timbuk_Distrib/taml.cmx artmc/rotation.cmx \
+    artmc/minimize_abstr_fin_length.cmx heuristics/mess.cmx \
+    heuristics/interim.cmx heuristics/heuristics.cmx artmc/colapsing_v3.cmx \
+    artmc/automata_equal.cmx 
+artmc/main_loop.cmo: Timbuk_Distrib/taml.cmo heuristics/simin.cmo \
+    artmc/minimize_abstr_fin_length.cmo heuristics/mess.cmo \
+    artmc/main_loop_utility.cmo heuristics/interim.cmo artmc/input.cmo \
+    heuristics/heuristics.cmo 
+artmc/main_loop.cmx: Timbuk_Distrib/taml.cmx heuristics/simin.cmx \
+    artmc/minimize_abstr_fin_length.cmx heuristics/mess.cmx \
+    artmc/main_loop_utility.cmx heuristics/interim.cmx artmc/input.cmx \
+    heuristics/heuristics.cmx 
+artmc/simple_main_loop.cmo: artmc/transducer_st_pres.cmo \
+    Timbuk_Distrib/taml.cmo heuristics/simin.cmo \
+    artmc/minimize_abstr_fin_length.cmo heuristics/mess.cmo \
+    artmc/main_loop_utility.cmo heuristics/interim.cmo \
+    heuristics/heuristics.cmo artmc/colapsing_v3.cmo \
+    Timbuk_Distrib/automaton.cmi artmc/automata_equal.cmo 
+artmc/simple_main_loop.cmx: artmc/transducer_st_pres.cmx \
+    Timbuk_Distrib/taml.cmx heuristics/simin.cmx \
+    artmc/minimize_abstr_fin_length.cmx heuristics/mess.cmx \
+    artmc/main_loop_utility.cmx heuristics/interim.cmx \
+    heuristics/heuristics.cmx artmc/colapsing_v3.cmx \
+    Timbuk_Distrib/automaton.cmx artmc/automata_equal.cmx 
+artmc/dxn.cmo: artmc/transducer_st_pres.cmo Timbuk_Distrib/taml.cmo \
+    artmc/simple_main_loop.cmo heuristics/heuristics.cmo \
+    artmc/colapsing_v3.cmo Timbuk_Distrib/automaton.cmi 
+artmc/dxn.cmx: artmc/transducer_st_pres.cmx Timbuk_Distrib/taml.cmx \
+    artmc/simple_main_loop.cmx heuristics/heuristics.cmx \
+    artmc/colapsing_v3.cmx Timbuk_Distrib/automaton.cmx 
+artmc/predicate_generation.cmo: artmc/transducer_st_pres.cmo \
+    Timbuk_Distrib/taml.cmo Timbuk_Distrib/symbol.cmi \
+    Timbuk_Distrib/state_set.cmi artmc/rotation.cmo \
+    Timbuk_Distrib/rewrite.cmi artmc/input.cmo artmc/create_transducers.cmo \
+    Timbuk_Distrib/common.cmo Timbuk_Distrib/automaton.cmi 
+artmc/predicate_generation.cmx: artmc/transducer_st_pres.cmx \
+    Timbuk_Distrib/taml.cmx Timbuk_Distrib/symbol.cmx \
+    Timbuk_Distrib/state_set.cmx artmc/rotation.cmx \
+    Timbuk_Distrib/rewrite.cmx artmc/input.cmx artmc/create_transducers.cmx \
+    Timbuk_Distrib/common.cmx Timbuk_Distrib/automaton.cmx 
+experiments/simple_artmc_exprm.cmo: Timbuk_Distrib/taml.cmo artmc/dxn.cmo \
+    artmc/colapsing_v3.cmo 
+experiments/simple_artmc_exprm.cmx: Timbuk_Distrib/taml.cmx artmc/dxn.cmx \
+    artmc/colapsing_v3.cmx 
+experiments/simple.cmo: experiments/simple_artmc_exprm.cmo 
+experiments/simple.cmx: experiments/simple_artmc_exprm.cmx 

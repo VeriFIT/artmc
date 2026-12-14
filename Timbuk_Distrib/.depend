@@ -1,0 +1,57 @@
+common.cmo: 
+common.cmx: 
+symbol.cmo: symbol.cmi 
+symbol.cmx: symbol.cmi 
+variable.cmo: variable.cmi 
+variable.cmx: variable.cmi 
+alphabet.cmo: common.cmo alphabet.cmi 
+alphabet.cmx: common.cmx alphabet.cmi 
+variable_set.cmo: common.cmo variable_set.cmi 
+variable_set.cmx: common.cmx variable_set.cmi 
+term.cmo: variable_set.cmi variable.cmi common.cmo term.cmi 
+term.cmx: variable_set.cmx variable.cmx common.cmx term.cmi 
+state_content.cmo: 
+state_content.cmx: 
+state_set.cmo: term.cmi common.cmo state_set.cmi 
+state_set.cmx: term.cmx common.cmx state_set.cmi 
+rewrite.cmo: common.cmo rewrite.cmi 
+rewrite.cmx: common.cmx rewrite.cmi 
+automaton.cmo: common.cmo automaton.cmi 
+automaton.cmx: common.cmx automaton.cmi 
+specification.cmo: common.cmo specification.cmi 
+specification.cmx: common.cmx specification.cmi 
+gamma.cmo: common.cmo gamma.cmi 
+gamma.cmx: common.cmx gamma.cmi 
+main.cmo: variable_set.cmi variable.cmi term.cmi symbol.cmi state_set.cmi \
+    state_content.cmo specification.cmi rewrite.cmi gamma.cmi completion.cmo \
+    automaton.cmi alphabet.cmi 
+main.cmx: variable_set.cmx variable.cmx term.cmx symbol.cmx state_set.cmx \
+    state_content.cmx specification.cmx rewrite.cmx gamma.cmx completion.cmx \
+    automaton.cmx alphabet.cmx 
+symbol.cmi: 
+variable.cmi: 
+alphabet.cmi: common.cmo 
+variable_set.cmi: common.cmo 
+term.cmi: common.cmo 
+state_set.cmi: common.cmo 
+rewrite.cmi: common.cmo 
+automaton.cmi: common.cmo 
+specification.cmi: common.cmo 
+gamma.cmi: common.cmo 
+specifs.cmo: 
+specifs.cmx: 
+gest.cmo: variable_set.cmi variable.cmi term.cmi symbol.cmi state_set.cmi \
+    state_content.cmo specifs.cmo specification.cmi rewrite.cmi gamma.cmi \
+    common.cmo automaton.cmi alphabet.cmi 
+gest.cmx: variable_set.cmx variable.cmx term.cmx symbol.cmx state_set.cmx \
+    state_content.cmx specifs.cmx specification.cmx rewrite.cmx gamma.cmx \
+    common.cmx automaton.cmx alphabet.cmx 
+cotes.cmo: specifs.cmo gest.cmo 
+cotes.cmx: specifs.cmx gest.cmx 
+evts.cmo: visu.cmo specifs.cmo gest.cmo cotes.cmo evts.cmi 
+evts.cmx: visu.cmx specifs.cmx gest.cmx cotes.cmx evts.cmi 
+visu.cmo: specifs.cmo gest.cmo evts.cmi cotes.cmo 
+visu.cmx: specifs.cmx gest.cmx evts.cmx cotes.cmx 
+main-tabi.cmo: visu.cmo gest.cmo evts.cmi cotes.cmo 
+main-tabi.cmx: visu.cmx gest.cmx evts.cmx cotes.cmx 
+evts.cmi: specifs.cmo 

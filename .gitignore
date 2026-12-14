@@ -1,0 +1,7 @@
+*.o
+*.a
+*.cm[aiotx]
+*.cmxa
+*.cmxs
+runbin
+runbyte
