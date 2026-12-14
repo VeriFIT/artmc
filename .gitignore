@@ -7,3 +7,5 @@ runbin
 runbyte
 artmc-run
 artmc-dump-program
+.ocamlinit
+result
